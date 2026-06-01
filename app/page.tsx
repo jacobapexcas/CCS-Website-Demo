@@ -2,34 +2,18 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import DesignSwitcher from "@/components/DesignSwitcher";
-import OptionC from "@/components/designs/OptionC";
 import OptionH from "@/components/designs/OptionH";
 
-// Two finalist designs surfaced to the team:
-// - Version A (OptionC): the current live design — warm cream, multi-page editorial
-// - Version B (OptionH): the new direction — dark navy hero, spaced-caps eyebrows,
-//   sharper geometry. Built from the Version B UI kit shared 2026-05-19.
-// Version B is the default landing because the team is converging on it as
-// the chosen direction; Version A remains togglable for side-by-side review.
-// Other designs (A, B, D, E, F, G in the design folder) remain on disk for
-// reference but are not wired into the switcher.
-
-type Design = "a" | "b";
-
-const designs: Record<Design, React.ComponentType> = {
-  a: OptionC,
-  b: OptionH,
-};
+// Version B (OptionH) is the locked design — the team committed to it on
+// 2026-05-18. Other designs (A, B, C, D, E, F, G in the design folder)
+// remain on disk for reference but are no longer wired up.
 
 const PASSWORD = "ccsdemo";
 
 export default function Home() {
-  const [current, setCurrent] = useState<Design>("b");
   const [unlocked, setUnlocked] = useState(false);
   const [input, setInput] = useState("");
   const [error, setError] = useState(false);
-  const ActiveDesign = designs[current];
 
   if (!unlocked) {
     // Lock screen styled to match Version B's hero language: dark navy
@@ -237,10 +221,5 @@ export default function Home() {
     );
   }
 
-  return (
-    <>
-      <ActiveDesign />
-      <DesignSwitcher current={current} onChange={setCurrent} />
-    </>
-  );
+  return <OptionH />;
 }
